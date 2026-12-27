@@ -1,0 +1,369 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:d0097d06-414c-46b5-8d2b-a7714f8228db",
+  "author": "KLS project build verification",
+  "timestamp": "2026-12-01T03:49:22.827952+00:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/user-service@sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/user-service@sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/user-service@sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/document-service@sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/document-service@sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/document-service@sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service@sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service@sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service@sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/embedding-service@sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/embedding-service@sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/embedding-service@sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/retrieval-service@sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/retrieval-service@sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/retrieval-service@sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/context-builder-service@sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/context-builder-service@sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/context-builder-service@sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/llm-service@sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/llm-service@sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/llm-service@sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-117610"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/chat-orchestrator-service@sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-118370"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/chat-orchestrator-service@sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137992"
+      },
+      "products": [
+        {
+          "@id": "urn:docker:image:sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        },
+        {
+          "@id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/chat-orchestrator-service@sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    }
+  ]
+}

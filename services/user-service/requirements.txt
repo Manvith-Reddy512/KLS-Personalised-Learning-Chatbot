@@ -1,0 +1,6 @@
+pymongo==4.18.3        # AsyncMongoClient (Motor is end-of-life); used when DB_BACKEND=mongo
+boto3==1.35.80         # DynamoDB (DB_BACKEND=dynamodb/dynamodb-local); pinned to match document/ingestion-service
+bcrypt==4.2.1          # password hashing
+PyJWT==2.15.1          # access tokens (local HS256) and Cognito RS256 verification
+cryptography==50.0.2   # RSA public-key construction for Cognito JWKS (PyJWT RS256 backend)
+email-validator==2.2.0 # pydantic EmailStr

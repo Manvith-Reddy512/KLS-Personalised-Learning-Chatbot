@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-01T11:12:52.738356+00:00",
+  "ready_frontends": 2,
+  "digest": "sha256:54bd0b636858d1fc234cc200acb360b770863b798086fe2c972071be7db532d1",
+  "served_asset": "/assets/index-brfRZo_s.js",
+  "profile_lookup_in_served_bundle": true,
+  "private_alb_path": true,
+  "frontend_tests": 29,
+  "browser_refresh_required": true,
+  "architecture_changed": false
+}

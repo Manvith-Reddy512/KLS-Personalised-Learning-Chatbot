@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-01T11:11:41.827679+00:00",
+  "service": "frontend",
+  "tag": "cloud-v3-20261201-display",
+  "digest": "sha256:54bd0b636858d1fc234cc200acb360b770863b798086fe2c972071be7db532d1",
+  "base_digest": "sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+  "change": "Static UI assets only; display name/email from existing Cognito userInfo endpoint. No backend identity, permissions, data or architecture change.",
+  "frontend_tests": 29,
+  "typecheck_and_build": "passed",
+  "ecr_scan_status": "COMPLETE",
+  "severity_counts": {
+    "MEDIUM": 4
+  },
+  "browser_verification": "Computer-use policy could not establish Chrome URL; verify by refreshing the user session.",
+  "source": [
+    "frontend/src/auth/display-profile.ts",
+    "frontend/src/auth/AuthContext.tsx"
+  ]
+}

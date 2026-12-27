@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-01T10:51:40.476888+00:00",
+  "requests": 30,
+  "path": "localhost relay -> internal ALB -> NodePort -> frontend replicas",
+  "frontend_distribution": [
+    {
+      "pod": "frontend-57f9c94b66-j6frd",
+      "node": "ip-10-20-1-52.ap-south-2.compute.internal",
+      "probe_requests": 13
+    },
+    {
+      "pod": "frontend-57f9c94b66-mfvm5",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "probe_requests": 17
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+# Self-hosted LLM and embedding runtime for the EKS profile.
+# This is intentionally used instead of Bedrock in this deployment milestone.
+# The init container downloads models once into a persistent PVC; later restarts reuse them.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama
+  namespace: kls3
+spec:
+  selector:
+    app: ollama
+  ports:
+    - name: http
+      port: 11434
+      targetPort: 11434
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ollama
+  namespace: kls3
+spec:
+  serviceName: ollama
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    metadata:
+      labels:
+        app: ollama
+    spec:
+      nodeSelector:
+        kls-workload: ollama
+      tolerations:
+        - key: kls-workload
+          operator: Equal
+          value: ollama
+          effect: NoSchedule
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: preload-models
+          image: ollama/ollama:0.9.6
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              ollama serve >/tmp/ollama-init.log 2>&1 &
+              server_pid=$!
+              trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+              ready=0
+              for i in $(seq 1 90); do
+                if ollama list >/dev/null 2>&1; then ready=1; break; fi
+                sleep 2
+              done
+              if [ "$ready" -ne 1 ]; then cat /tmp/ollama-init.log; exit 1; fi
+              ollama pull qwen3:1.7b
+              ollama pull nomic-embed-text
+              ollama show qwen3:1.7b >/dev/null
+              ollama show nomic-embed-text >/dev/null
+          volumeMounts:
+            - name: ollama-data
+              mountPath: /root/.ollama
+          resources:
+            requests:
+              cpu: "500m"
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 3Gi
+      containers:
+        - name: ollama
+          image: ollama/ollama:0.9.6
+          ports:
+            - name: http
+              containerPort: 11434
+          env:
+            - name: OLLAMA_NUM_PARALLEL
+              value: "1"
+            - name: OLLAMA_MAX_LOADED_MODELS
+              value: "1"
+            - name: OLLAMA_CONTEXT_LENGTH
+              value: "4096"
+            - name: OLLAMA_KEEP_ALIVE
+              value: "15m"
+          volumeMounts:
+            - name: ollama-data
+              mountPath: /root/.ollama
+          readinessProbe:
+            httpGet:
+              path: /api/tags
+              port: 11434
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/tags
+              port: 11434
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: "1"
+              memory: 4Gi
+            limits:
+              cpu: "2"
+              memory: 6Gi
+  volumeClaimTemplates:
+    - metadata:
+        name: ollama-data
+      spec:
+        storageClassName: kls-gp3
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 40Gi

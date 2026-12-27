@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-12-01T07:14:43.773053+00:00",
+  "initial_job": "kls-monitoring-initial-20261201071424",
+  "collector": {
+    "cluster": "kls-cloud-v3-demo",
+    "namespace": "KLS/Demo",
+    "metrics_published": 10,
+    "healthy_services": 8,
+    "services": [
+      {
+        "service": "user-service",
+        "up": 1,
+        "requests": 18.0,
+        "errors": 0.0
+      },
+      {
+        "service": "document-service",
+        "up": 1,
+        "requests": 8.0,
+        "errors": 0.0
+      },
+      {
+        "service": "ingestion-service",
+        "up": 1,
+        "requests": 3.0,
+        "errors": 0.0
+      },
+      {
+        "service": "embedding-service",
+        "up": 1,
+        "requests": 9.0,
+        "errors": 0.0
+      },
+      {
+        "service": "retrieval-service",
+        "up": 1,
+        "requests": 2.0,
+        "errors": 0.0
+      },
+      {
+        "service": "context-builder-service",
+        "up": 1,
+        "requests": 2.0,
+        "errors": 0.0
+      },
+      {
+        "service": "llm-service",
+        "up": 1,
+        "requests": 10.0,
+        "errors": 0.0
+      },
+      {
+        "service": "chat-orchestrator-service",
+        "up": 1,
+        "requests": 8.0,
+        "errors": 0.0
+      }
+    ],
+    "collector_seconds": 0.62
+  },
+  "dashboard_names": [
+    "KLS-Application-Demo",
+    "KLS-Infrastructure-Demo"
+  ],
+  "custom_metric_streams": 10,
+  "schedule_minutes": 5,
+  "new_workers": 0,
+  "new_volumes": 0,
+  "account_plan_change": false,
+  "container_insights_enabled": false,
+  "detailed_monitoring_enabled": false
+}

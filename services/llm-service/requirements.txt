@@ -1,0 +1,2 @@
+# boto3 Bedrock Runtime client; version aligned with the other AWS-enabled services.
+boto3==1.35.80

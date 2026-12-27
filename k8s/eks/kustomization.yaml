@@ -1,0 +1,64 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kls3
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - service-accounts.yaml
+  # Enable ingress.yaml only after DNS, TLS and controller are ready.
+  - storage-class.yaml
+  - stateful-services.yaml
+  - ollama.yaml
+  - ../services-batch1.yaml
+  - ../services-batch2.yaml
+  - ../frontend.yaml
+  - frontend-load-balancer.yaml
+  - private-alb-access.json
+patches:
+  - path: deployment-patches.yaml
+# Maps the nine ECR repositories that already exist in account 463556655498 (ap-south-2).
+# This script never creates repositories -- see scripts/build-and-push-ecr.ps1.
+#
+# BUILD COMMAND: the resources above include ../services-batch1.yaml, ../services-batch2.yaml
+# and ../frontend.yaml, which live OUTSIDE this directory. Kustomize's default load restrictor
+# rejects such files ("security; file ... is not in or below ..."), so render with:
+#   kustomize build --load-restrictor LoadRestrictionsNone k8s/eks
+#
+# Verified immutable release; publish using scripts/publish-cloud-release.ps1.
+images:
+  - name: kls3/user-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/user-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd
+  - name: kls3/document-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/document-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3
+  - name: kls3/ingestion-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0
+  - name: kls3/embedding-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/embedding-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff
+  - name: kls3/retrieval-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/retrieval-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9
+  - name: kls3/context-builder-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/context-builder-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99
+  - name: kls3/llm-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/llm-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2
+  - name: kls3/chat-orchestrator-service
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/chat-orchestrator-service
+    newTag: cloud-v3-20261201-final
+    digest: sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c
+  - name: kls3/frontend
+    newName: 463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/frontend
+    newTag: cloud-v3-20261201-display
+    digest: sha256:54bd0b636858d1fc234cc200acb360b770863b798086fe2c972071be7db532d1

@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-12-01T10:52:43Z",
+  "api_checks": 15,
+  "runtime": "passed",
+  "monitoring": "passed",
+  "frontend_routes": "passed",
+  "path": "private-alb-access -> internal ALB -> frontend replicas",
+  "healthy_targets": 2,
+  "frontend_replicas": 2,
+  "http_status": 200,
+  "access_header": "private-alb",
+  "account_plan": "FREE/ACTIVE",
+  "distribution_evidence": "private-load-balancer-distribution.json"
+}

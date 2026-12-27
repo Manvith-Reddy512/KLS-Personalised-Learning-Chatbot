@@ -1,0 +1,49 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kls3-config
+  namespace: kls3
+data:
+  ENVIRONMENT: "development"
+  LOG_LEVEL: "INFO"
+
+  DB_BACKEND: "dynamodb-local"
+  DYNAMODB_ENDPOINT_URL: "http://dynamodb-local:8000"
+  DYNAMODB_REGION: "ap-south-2"
+  DYNAMODB_TABLE_PREFIX: "kls-"
+  DYNAMODB_ACCESS_KEY: "local"
+  DYNAMODB_SECRET_KEY: "local"
+  AUTH_PROVIDER: "local"
+
+  REDIS_URL: "redis://redis:6379/0"
+
+  QDRANT_URL: "http://qdrant:6333"
+
+  STORAGE_BACKEND: "minio"
+  S3_ENDPOINT_URL: "http://minio:9000"
+  S3_REGION: "ap-south-2"
+  S3_AUTO_CREATE_BUCKET: "false"
+  S3_BUCKET: "documents"
+
+  LLM_PROVIDER: "ollama"
+  OLLAMA_BASE_URL: "http://host.minikube.internal:11434"
+  OLLAMA_MODEL: "qwen3:1.7b"
+  OLLAMA_EMBED_MODEL: "nomic-embed-text"
+  OLLAMA_THINK: "false"
+
+  EMBEDDING_DIMENSIONS: "768"
+  QDRANT_COLLECTION: "document_chunks_nomic_768"
+  OLLAMA_NUM_CTX: "4096"
+  OLLAMA_KEEP_ALIVE: "15m"
+  OLLAMA_EMBED_BATCH_SIZE: "16"
+  EMBED_BATCH_SIZE: "16"
+  CONTEXT_MAX_PROMPT_TOKENS: "2400"
+  RETRIEVAL_TOP_K: "6"
+  HISTORY_MESSAGES: "4"
+  ANSWER_MAX_TOKENS: "400"
+  LLM_TIMEOUT_SECONDS: "330"
+  OLLAMA_REQUEST_TIMEOUT: "300"
+  LLM_TIMEOUT: "330"
+  EMBEDDING_TIMEOUT: "370"
+  RETRIEVAL_TIMEOUT: "410"

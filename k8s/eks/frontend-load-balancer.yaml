@@ -1,0 +1,16 @@
+# Private ALB targets this separate NodePort; existing ClusterIP/tunnel is preserved.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-alb
+  namespace: kls3
+spec:
+  type: NodePort
+  externalTrafficPolicy: Cluster
+  selector:
+    app: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30083

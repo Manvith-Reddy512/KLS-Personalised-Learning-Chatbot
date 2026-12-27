@@ -1,0 +1,183 @@
+{
+  "verified_at": "2026-12-01T10:52:39.220601+00:00",
+  "dashboards": [
+    {
+      "name": "KLS-Application-Demo",
+      "arn": "arn:aws:cloudwatch::463556655498:dashboard/KLS-Application-Demo",
+      "url": "https://ap-south-2.console.aws.amazon.com/cloudwatch/home?region=ap-south-2#dashboards/dashboard/KLS-Application-Demo"
+    },
+    {
+      "name": "KLS-Infrastructure-Demo",
+      "arn": "arn:aws:cloudwatch::463556655498:dashboard/KLS-Infrastructure-Demo",
+      "url": "https://ap-south-2.console.aws.amazon.com/cloudwatch/home?region=ap-south-2#dashboards/dashboard/KLS-Infrastructure-Demo"
+    }
+  ],
+  "custom_metric_streams": 10,
+  "metrics": [
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "user-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "document-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "ingestion-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "embedding-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "retrieval-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "context-builder-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "llm-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "ServiceUp",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo",
+        "Service": "chat-orchestrator-service"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 1.0,
+        "Minimum": 1.0,
+        "Maximum": 1.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "HttpRequestsTotal",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 206.0,
+        "Minimum": 206.0,
+        "Maximum": 206.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "namespace": "KLS/Demo",
+      "metric": "Http5xxTotal",
+      "dimensions": {
+        "ClusterName": "kls-cloud-v3-demo"
+      },
+      "latest": {
+        "Timestamp": "2026-12-01T16:17:00+05:30",
+        "Average": 0.0,
+        "Minimum": 0.0,
+        "Maximum": 0.0,
+        "Unit": "Count"
+      }
+    }
+  ],
+  "infrastructure_sample": {
+    "namespace": "AWS/EC2",
+    "metric": "CPUUtilization",
+    "dimensions": {
+      "InstanceId": "i-027a2e06c2a9c80c9"
+    },
+    "latest": {
+      "Timestamp": "2026-12-01T16:17:00+05:30",
+      "Average": 22.710579986215663,
+      "Minimum": 16.579973992197658,
+      "Maximum": 28.841185980233664,
+      "Unit": "Percent"
+    }
+  },
+  "account_plan": "FREE",
+  "account_status": "ACTIVE",
+  "validation_api": "GetMetricStatistics only; no charged GetMetricData/GetMetricWidgetImage calls"
+}

@@ -1,0 +1,452 @@
+{
+  "status": "clear",
+  "raw_findings": 24,
+  "resolved_findings": [
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "user-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "user-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "user-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "document-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "document-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "document-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "ingestion-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "ingestion-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "ingestion-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "embedding-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "embedding-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "embedding-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "retrieval-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "retrieval-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "retrieval-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "context-builder-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "context-builder-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "context-builder-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "llm-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "llm-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "llm-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "chat-orchestrator-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "severity": "HIGH",
+      "cve": "CVE-2026-117610",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "chat-orchestrator-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "severity": "HIGH",
+      "cve": "CVE-2026-118370",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    },
+    {
+      "packages": [
+        "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+      ],
+      "service": "chat-orchestrator-service",
+      "fixedVersion": "not fixed",
+      "imageId": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "severity": "HIGH",
+      "cve": "CVE-2026-137992",
+      "status": "fixed",
+      "action": "Installed Expat 2.11.0 with upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc; native and CPython parsers verified against source checksums, upstream suites and the adversarial regression."
+    }
+  ],
+  "unresolved_findings": [],
+  "proofs": {
+    "user-service": {
+      "image_id": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "source": "user-service: 23 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.096,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "document-service": {
+      "image_id": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "source": "document-service: 23 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.12,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "ingestion-service": {
+      "image_id": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "source": "ingestion-service: 24 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.115,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {
+        "versions": "tesseract 5.5.0\n leptonica-1.84.1\n  libjpeg 6b (libjpeg-turbo 2.1.5) : libpng 1.6.48 : zlib 1.3.1\n Found AVX512BW\n Found AVX512F\n Found AVX512VNNI\n Found AVX2\n Found AVX\n Found FMA\n Found SSE4.1\n",
+        "linkage": "\tlinux-vdso.so.1 (0x00007b705b976000)\n\tlibtesseract.so.5.5 => /usr/local/lib/libtesseract.so.5.5 (0x00007b705b574000)\n\tlibleptonica.so.6 => /usr/local/lib/libleptonica.so.6 (0x00007b705b2d8000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b705b072000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b705af82000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b705af53000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b705ad5f000)\n\tlibjpeg.so.62 => /lib/x86_64-linux-gnu/libjpeg.so.62 (0x00007b705acc8000)\n\tlibpng16.so.16 => /lib/x86_64-linux-gnu/libpng16.so.16 (0x00007b705ac8f000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007b705ac6f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007b705b978000)\n",
+        "source_sha256": "dc3a46ad986cfe2c221944fede203f51f370cf65a2540c21b32f948111118e49  ./leptonlib_1.84.1-4.dsc\n80dc6a0e5d6189b3fe9df632a114642b17ed8582a43b55e45ca508efb995cf1c  ./tesseract_5.5.0-1.dsc\n83cc1b66a2ed7358aed064fb29fd8faf1255759457bf9cde05e383a2c9c1cb3b  ./leptonlib_1.84.1-4.debian.tar.xz\n2b3e1254b1cca381e77c819b59ca99774ff43530209b9aeb511e1d46588a64f6  ./leptonlib_1.84.1.orig.tar.gz\n339c1e99003ed57552296f0ce758650b8c62d5f1222bb22c6c93a519dc90d20d  ./tesseract_5.5.0-1.debian.tar.xz\n2788d27de6e448f8ffa7dd19a22c5781768440dee60a34607099f0c66d44b911  ./tesseract_5.5.0.orig-test.tar.gz\nf2fb34ca035b6d087a42875a35a7a5c4155fa9979c6132365b1e5a28ebc3fc11  ./tesseract_5.5.0.orig.tar.gz\n",
+        "tesseract_binary_sha256": "3d6c418a12ad12abbe9faf6ff0566ee0860b0184e081c0aa6984355c1f5f4eaf",
+        "eng_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "removed_components": [
+          "libxml2",
+          "libtiff",
+          "libsasl2",
+          "libarchive",
+          "libcurl"
+        ]
+      }
+    },
+    "embedding-service": {
+      "image_id": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "source": "embedding-service: 19 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.168,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "retrieval-service": {
+      "image_id": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "source": "retrieval-service: 19 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.101,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "context-builder-service": {
+      "image_id": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "source": "context-builder-service: 17 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.095,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "llm-service": {
+      "image_id": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "source": "llm-service: 20 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.097,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "chat-orchestrator-service": {
+      "image_id": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "source": "chat-orchestrator-service: 26 runtime Python files and requirement inputs match",
+      "python_expat": "expat_2.11.0",
+      "package": "2.11.0-0kls1",
+      "patch_sha256": "55350bc82eeb09b0626bda68f590ebdeafc271b064b947e7cbd40e4924df2351",
+      "native_binary_sha256": "2089073a125197e15add9fa536bb155ef5d21ce2f58718a64fadff963fd66a03",
+      "python_extension_sha256": "6d62183971e5f0479b99d318b9643f04df2c565ed2460ea3b36f55e19ecd1298",
+      "regression": {
+        "version": "expat_2.11.0",
+        "status": "passed",
+        "seconds": 0.092,
+        "declarations": 100000,
+        "elements": 100000
+      },
+      "ocr": {}
+    },
+    "frontend": {
+      "image_id": "sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+      "package": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\nlibssl3t64:amd64\t3.5.9-1~deb13u1\nnginx\t1.26.3-3+deb13u11",
+      "scope": "Debian NGINX; unused image-filter/Expat dependency removed. Any high/critical scan entry remains blocked."
+    }
+  },
+  "scope": "Exact local application images only; no blanket suppression, vendor databases remain unchanged."
+}

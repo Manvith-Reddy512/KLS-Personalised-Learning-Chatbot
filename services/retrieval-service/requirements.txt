@@ -1,0 +1,1 @@
+# No extra dependencies: Qdrant is called over REST with httpx (already in shared requirements)

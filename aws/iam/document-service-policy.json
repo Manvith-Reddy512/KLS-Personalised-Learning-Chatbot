@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "KlsDocumentServiceDocumentsTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-documents",
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-documents/index/by_owner"
+      ]
+    },
+    {
+      "Sid": "KlsDocumentServiceBucketList",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2"
+    },
+    {
+      "Sid": "KlsDocumentServiceObjectAccess",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2/*"
+    }
+  ]
+}

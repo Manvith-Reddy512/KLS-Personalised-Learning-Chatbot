@@ -1,0 +1,576 @@
+{
+    "imageScanFindings": {
+        "findings": [
+            {
+                "name": "CVE-2026-91094",
+                "description": "A directory traversal bug was discovered when unpacking 3.0 (quilt) source packages, where the packaging tarball could contain the quilt database directory (.pc) with attacker controlled symlinks, where that in combination with patches that would fail to apply, could be used to make the code used to restore the backup files to either modify or remove the files pointed to by the attacker controlled symlinks.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-91094",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "5.5"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "1.22.22"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "dpkg"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137073",
+                "description": "GNOME libxml2 through 2.15.4 contains a double free vulnerability in xmlReaderNewWalker() that frees reader->input again after xmlTextReaderClose() already released it. Applications reusing a closed xmlTextReader with xmlReaderNewWalker() can crash, and groomed heap memory can control the close callback for possible code execution.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137073",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.8"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-127040",
+                "description": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not return after detecting a memory allocation failure when copying the PSK username, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-127040",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "5.9"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "3.8.9-3+deb13u4"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "gnutls28"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86141",
+                "description": "xmlregexp in libxml2 before 2.15.4 has a NULL pointer dereference in xmlRegNewParserCtxt after a strdup failure, i.e., it does not calculate a string length after NULL checking.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86141",
+                "severity": "LOW",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "3.3"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-52490",
+                "description": "An issue in libtiff 85f2ac8e0b01cb7db2bbecf4a3b891bdbef67938 allows an attacker to execute arbitrary code via the process_command_opts() function in tools/tiffcrop.c",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-52490",
+                "severity": "CRITICAL",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "9.8"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "4.7.0-3+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "tiff"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86144",
+                "description": "In xinclude in libxml2 before 2.15.4, xmlXIncludeProcess and xmlXIncludeProcessTree do not propagate parseFlags. This has security relevance for, for example, the XML_PARSE_NONET flag, if (without it) a custom resource loader accesses the internet and triggers XML external entity injection, SSRF, or a denial of service (e.g., for an attacker-controlled internet resource that is intentionally slow).",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86144",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.8"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86140",
+                "description": "In libxml2 before 2.15.4, xmlSnprintfElements in valid.c has a strcat stack-based buffer overflow.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86140",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.8"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-74860",
+                "description": "A flaw was found in libxml2 with Python bindings enabled. A remote attacker could exploit this vulnerability by providing a specially crafted XML document containing a Document Type Definition (DTD) with enumerated attribute values. This triggers a double-free error in the SAX attributeDecl callback handler, where a string is freed twice. This flaw can lead to a denial of service (DoS) due to a reproducible crash in Python applications using the libxml2 SAX bindings.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-74860",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "8.5"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137069",
+                "description": "libxml2 2.13.0 through 2.15.4 contains a denial of service vulnerability because xmlTextReaderSetup does not reset reader->state when a reader is reused. Attackers can submit one malformed XML document to an application reusing a single reader, causing every later document to be rejected until the reader is recreated.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137069",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.7"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137075",
+                "description": "GNOME libxml2 2.14.0 through 2.15.4 contains a missing NUL termination flaw in xmlBufferAddHead() in buf.c that leaves uninitialized heap bytes as the terminator for storage-less buffers. Attackers supplying data to applications reusing an xmlBuffer can trigger over-reads via xmlBufferCat() and xmlStrlen(), disclosing adjacent heap memory or causing crashes.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137075",
+                "severity": "LOW",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "2.0"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86143",
+                "description": "In xmlIO in libxml2 before 2.15.4, an inconsistency in xmlOutputWriteCallback and xmlBufUse causes negative lengths to reach write callbacks, aka a lack of a check for integer overflow before calling writecallback. This has security relevance for many types of uses of that length value within a callback.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86143",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.3"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86138",
+                "description": "In libxml2 before 2.15.4, xmlDictAddQString in dict.c has an integer overflow and resultant heap-based buffer overflow.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86138",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.8"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137082",
+                "description": "GNOME libxml2 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlParseStartTag2() that allows attackers to crash applications by triggering parser context reuse after SAX1 parsing. Attackers can supply documents with attributes parsed first with XML_PARSE_SAX1 and then without it on a reused context, causing writes to unallocated ctxt->attallocs and denial of service.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137082",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.7"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-107080",
+                "description": "OpenJPEG 2.4.0 through 2.5.4, and git master through commit 8314119b, contains an out-of-bounds read and write in opj_dwt_encode_and_deinterleave_v() in src/lib/openjp2/dwt.c. This allows an attacker to cause a denial of service.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-107080",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "6.5"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.5.3-2.1~deb13u2"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "openjpeg2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137074",
+                "description": "GNOME libxml2 2.12.6 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlTextReaderConstEncoding() after a reader is reset with xmlReaderNewWalker(). Because xmlCtxtReset() leaves ctxt->input NULL, querying the document encoding makes xmlGetActualEncoding() read ctxt->input->flags without a check, crashing the application and causing denial of service.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137074",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.7"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-127039",
+                "description": "The certificate authentication info handling in gnutls from 2.5.9 up to 3.8.13 does not reset the certificate count and list pointer when re-allocation of raw_certificate_list fails, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-127039",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "5.9"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "3.8.9-3+deb13u4"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "gnutls28"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-18495",
+                "description": "A flaw was found in libtiff. A heap-buffer overflow vulnerability exists in the `tiff2pdf` utility due to an integer truncation error when processing crafted BigTIFF files. An attacker can provide a specially crafted BigTIFF file, causing a 64-bit `StripByteCounts` value to be truncated to a 32-bit integer. This leads to an undersized memory allocation and a subsequent out-of-bounds memory copy, resulting in a crash and severe memory corruption.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-18495",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "6.1"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "4.7.0-3+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "tiff"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137068",
+                "description": "libxml2 through 2.15.4 contains a heap use-after-free vulnerability that allows attackers to crash applications by triggering xmlFreeNode on a stale reader->faketext node after xmlTextReader reuse. Attackers can supply XML containing a namespace declaration to applications that read its value and reuse the reader, causing a freed document's dictionary read and process crash.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137068",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.7"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-76781",
+                "description": "A flaw was found in libxml2. A local user or an attacker providing a specially crafted XML catalog can trigger a NULL pointer dereference during XML catalog parsing. This occurs when a `nextCatalog` element lacks its mandatory `catalog` attribute, leading to the application crashing and causing a Denial of Service (DoS).",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-76781",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "5.5"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-107161",
+                "description": "A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge() function in the DIGEST-MD5 plugin computes the size of the buffer needed for a challenge/response field before DIGEST-MD5 quoting is applied, but does not recompute that size when quoting (escaping special characters) makes the value longer. The under-sized buffer is then passed to strcat(), causing a heap-based out-of-bounds write whose size depends on attacker-controlled input. A malicious or on-path DIGEST-MD5 (or HTTP Digest) server can trigger this flaw in a connecting client by supplying a crafted challenge field, such as realm or nonce, most likely resulting in a crash of the client application.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-107161",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.5"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.1.28+dfsg1-9"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "cyrus-sasl2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-86142",
+                "description": "In libxml2 before 2.15.4, there is a heap-based buffer overflow in xmlXPtrEvalXPtrPart because of xmlXPtrEval xpointer length saturation.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-86142",
+                "severity": "HIGH",
+                "attributes": [
+                    {
+                        "key": "CVSS3_SCORE",
+                        "value": "7.8"
+                    },
+                    {
+                        "key": "CVSS3_VECTOR",
+                        "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137072",
+                "description": "GNOME libxml2 2.9.10 through 2.15.4 contains a use-after-free vulnerability that allows attackers to trigger stale DTD validation states after xmlTextReaderCurrentDoc documents are freed. Attackers can supply an XML document ending with an error inside an element, causing xmlTextReaderClose to read freed element declarations, leading to crashes and possible invalid frees.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137072",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.8"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            },
+            {
+                "name": "CVE-2026-137067",
+                "description": "GNOME libxml2 2.9.10 through 2.15.4 contains a use-after-free vulnerability in xmlValidatePopElement because xmlCtxtReset frees the DTD without popping stale validation states. Attackers supplying an XML document ending inside an element to an application reusing a DTD-validating xmlTextReader can trigger heap reads, causing crashes and limited heap disclosure via error messages.",
+                "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-137067",
+                "severity": "MEDIUM",
+                "attributes": [
+                    {
+                        "key": "CVSS4_SCORE",
+                        "value": "5.8"
+                    },
+                    {
+                        "key": "CVSS4_VECTOR",
+                        "value": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+                    },
+                    {
+                        "key": "package_version",
+                        "value": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+                    },
+                    {
+                        "key": "package_name",
+                        "value": "libxml2"
+                    }
+                ]
+            }
+        ],
+        "imageScanCompletedAt": "2026-12-01T08:56:11+05:30",
+        "vulnerabilitySourceUpdatedAt": "2026-12-01T08:56:11+05:30",
+        "findingSeverityCounts": {
+            "HIGH": 7,
+            "MEDIUM": 13,
+            "LOW": 2,
+            "CRITICAL": 1
+        }
+    },
+    "registryId": "463556655498",
+    "repositoryName": "kls/ingestion-service",
+    "imageId": {
+        "imageDigest": "sha256:6370a46e44bc7aa55599eeac7e9f14ac1590b807e0b5c4a5defaa382163416e7",
+        "imageTag": "cloud-v3-20261201-secure1"
+    },
+    "imageScanStatus": {
+        "status": "COMPLETE",
+        "description": "The scan was completed successfully."
+    }
+}

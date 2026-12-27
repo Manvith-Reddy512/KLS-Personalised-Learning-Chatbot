@@ -1,0 +1,557 @@
+{
+  "start": "-PT6H",
+  "periodOverride": "inherit",
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 3,
+      "properties": {
+        "markdown": "# KLS application monitoring\nEight FastAPI services sampled every five minutes. 1 = ready and metrics reachable; 0 = failed. Missing data indicates collector/worker inactivity. HTTP snapshots exclude health, readiness and metrics probes; totals include internal HTTP calls and can reset after process restarts."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 3,
+      "width": 6,
+      "height": 4,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Healthy services of 8",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "user-service",
+            {
+              "label": "user-service",
+              "id": "s0",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "document-service",
+            {
+              "label": "document-service",
+              "id": "s1",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "ingestion-service",
+            {
+              "label": "ingestion-service",
+              "id": "s2",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "embedding-service",
+            {
+              "label": "embedding-service",
+              "id": "s3",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "retrieval-service",
+            {
+              "label": "retrieval-service",
+              "id": "s4",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "context-builder-service",
+            {
+              "label": "context-builder-service",
+              "id": "s5",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "llm-service",
+            {
+              "label": "llm-service",
+              "id": "s6",
+              "visible": false
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "chat-orchestrator-service",
+            {
+              "label": "chat-orchestrator-service",
+              "id": "s7",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "SUM([s0,s1,s2,s3,s4,s5,s6,s7])",
+              "id": "healthy",
+              "label": "Healthy services"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 3,
+      "width": 9,
+      "height": 4,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "HTTP requests cumulative snapshot",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "HttpRequestsTotal",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 15,
+      "y": 3,
+      "width": 9,
+      "height": 4,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "HTTP 5xx cumulative snapshot",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "Http5xxTotal",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 7,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "user-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "user-service",
+            {
+              "label": "user-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 7,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "document-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "document-service",
+            {
+              "label": "document-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 7,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "ingestion-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "ingestion-service",
+            {
+              "label": "ingestion-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 18,
+      "y": 7,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "embedding-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "embedding-service",
+            {
+              "label": "embedding-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 10,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "retrieval-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "retrieval-service",
+            {
+              "label": "retrieval-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 10,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "context-builder-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "context-builder-service",
+            {
+              "label": "context-builder-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 10,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "llm-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "llm-service",
+            {
+              "label": "llm-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 18,
+      "y": 10,
+      "width": 6,
+      "height": 3,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "chat-orchestrator-service readiness",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "chat-orchestrator-service",
+            {
+              "label": "chat-orchestrator-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "singleValue"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 13,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Service readiness over time",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "user-service",
+            {
+              "label": "user-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "document-service",
+            {
+              "label": "document-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "ingestion-service",
+            {
+              "label": "ingestion-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "embedding-service",
+            {
+              "label": "embedding-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "retrieval-service",
+            {
+              "label": "retrieval-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "context-builder-service",
+            {
+              "label": "context-builder-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "llm-service",
+            {
+              "label": "llm-service"
+            }
+          ],
+          [
+            "KLS/Demo",
+            "ServiceUp",
+            "ClusterName",
+            "kls-cloud-v3-demo",
+            "Service",
+            "chat-orchestrator-service",
+            {
+              "label": "chat-orchestrator-service"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Minimum",
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 19,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "HTTP request counter snapshots",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "HttpRequestsTotal",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 19,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "HTTP server error counter snapshots",
+        "metrics": [
+          [
+            "KLS/Demo",
+            "Http5xxTotal",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "timeSeries"
+      }
+    }
+  ]
+}

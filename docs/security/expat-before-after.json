@@ -1,0 +1,18 @@
+[
+  {
+    "version": "expat_2.9.0",
+    "status": "timeout",
+    "seconds": 10.019,
+    "declarations": 100000,
+    "elements": 100000,
+    "image": "kls3/ingestion-service:local-v3-candidate-20261201"
+  },
+  {
+    "version": "expat_2.11.0",
+    "status": "passed",
+    "seconds": 0.082,
+    "declarations": 100000,
+    "elements": 100000,
+    "image": "kls3/python-secure:3.12.16-expat2.11.0-kls1"
+  }
+]

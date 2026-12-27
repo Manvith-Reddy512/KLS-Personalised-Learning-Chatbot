@@ -1,0 +1,114 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "private-alb-access",
+        "namespace": "kls3"
+      },
+      "data": {
+        "default.conf": "server {\n  listen 8080;\n  client_max_body_size 26m;\n  resolver kube-dns.kube-system.svc.cluster.local valid=30s ipv6=off;\n  location = /relay-health { return 200 'ok'; }\n  location / {\n    set $alb \"http://internal-kls-private-frontend-2016279881.ap-south-2.elb.amazonaws.com\";\n    proxy_pass $alb;\n    proxy_http_version 1.1;\n    proxy_set_header Host $http_host;\n    proxy_set_header Connection \"\";\n    proxy_set_header X-Forwarded-Proto $scheme;\n    proxy_read_timeout 900s;\n    proxy_send_timeout 900s;\n    proxy_buffering off;\n    proxy_request_buffering off;\n    add_header X-KLS-Access-Path private-alb always;\n  }\n}\n"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "private-alb-access",
+        "namespace": "kls3"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "private-alb-access"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "private-alb-access"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "nodeSelector": {
+              "kls-workload": "app"
+            },
+            "containers": [
+              {
+                "name": "relay",
+                "image": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/frontend@sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+                "ports": [
+                  {
+                    "containerPort": 8080
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/relay-health",
+                    "port": 8080
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/relay-health",
+                    "port": 8080
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "config",
+                    "mountPath": "/etc/nginx/conf.d",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "config",
+                "configMap": {
+                  "name": "private-alb-access"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "private-alb-access",
+        "namespace": "kls3"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "private-alb-access"
+        },
+        "ports": [
+          {
+            "port": 80,
+            "targetPort": 8080
+          }
+        ]
+      }
+    }
+  ]
+}

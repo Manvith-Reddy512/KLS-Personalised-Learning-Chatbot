@@ -1,0 +1,138 @@
+# EKS-only workload identity and scheduling patches.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      serviceAccountName: user-service
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: document-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      serviceAccountName: document-service
+      containers:
+      - name: document-service
+        env:
+        - name: S3_ACCESS_KEY
+          $patch: delete
+        - name: S3_SECRET_KEY
+          $patch: delete
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      serviceAccountName: ingestion-service
+      containers:
+      - name: ingestion-service
+        env:
+        - name: S3_ACCESS_KEY
+          $patch: delete
+        - name: S3_SECRET_KEY
+          $patch: delete
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-orchestrator-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      serviceAccountName: chat-orchestrator-service
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: kls3
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    nodePort: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embedding-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retrieval-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: context-builder-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-service
+  namespace: kls3
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kls-workload: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: kls3
+spec:
+  replicas: 2
+  template:
+    spec:
+      nodeSelector:
+        kls-workload: app
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: frontend

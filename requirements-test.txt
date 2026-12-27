@@ -1,0 +1,5 @@
+# Install application dependencies for all services plus the shared offline test tooling.
+-r shared/requirements.txt
+pytest==8.3.4
+pytest-asyncio==0.24.0
+moto[dynamodb]==5.0.28

@@ -1,0 +1,10 @@
+pymongo==4.18.3        # job records (AsyncMongoClient)
+redis==5.2.1           # job queue (redis.asyncio)
+boto3==1.35.80         # read uploaded files from S3-compatible storage (pinned <1.36, see document-service)
+pypdf==6.21.4          # PDF text extraction (pure Python). DOCX/PPTX/TXT use the standard library only
+
+Pillow==13.0.0            # image loading and preprocessing for OCR
+pytesseract==0.3.13       # Python adapter for the Tesseract OCR engine
+
+pypdfium2==5.15.2      # Apache/BSD PDFium renderer for scanned PDF OCR fallback
+defusedxml==0.7.1      # OOXML never needs DTDs, entities or external resources

@@ -1,0 +1,108 @@
+{
+  "cluster": "arn:aws:eks:ap-south-2:463556655498:cluster/kls-cloud-v3-demo",
+  "nodes": [
+    "ip-10-20-1-204.ap-south-2.compute.internal",
+    "ip-10-20-1-52.ap-south-2.compute.internal",
+    "ip-10-20-2-60.ap-south-2.compute.internal"
+  ],
+  "application_images": [
+    {
+      "service": "user-service",
+      "pod": "user-service-7495767f46-gcqng",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/user-service@sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "restarts": 0
+    },
+    {
+      "service": "document-service",
+      "pod": "document-service-547b8b84dc-5fjv7",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/document-service@sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "restarts": 0
+    },
+    {
+      "service": "ingestion-service",
+      "pod": "ingestion-service-5b45c7598f-gc7m9",
+      "node": "ip-10-20-1-52.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service@sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "restarts": 0
+    },
+    {
+      "service": "embedding-service",
+      "pod": "embedding-service-5d7ff5dc6c-6rllt",
+      "node": "ip-10-20-1-52.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/embedding-service@sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "restarts": 0
+    },
+    {
+      "service": "retrieval-service",
+      "pod": "retrieval-service-5b674bfd7d-mrmnq",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/retrieval-service@sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "restarts": 0
+    },
+    {
+      "service": "context-builder-service",
+      "pod": "context-builder-service-778bb64d98-pckw2",
+      "node": "ip-10-20-1-52.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/context-builder-service@sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "restarts": 0
+    },
+    {
+      "service": "llm-service",
+      "pod": "llm-service-7795975844-lvg2w",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/llm-service@sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "restarts": 0
+    },
+    {
+      "service": "chat-orchestrator-service",
+      "pod": "chat-orchestrator-service-6975965c7d-52zwt",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/chat-orchestrator-service@sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "restarts": 0
+    },
+    {
+      "service": "frontend",
+      "pod": "frontend-57f9c94b66-j6frd",
+      "node": "ip-10-20-1-52.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/frontend@sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+      "restarts": 0
+    },
+    {
+      "service": "frontend",
+      "pod": "frontend-57f9c94b66-mfvm5",
+      "node": "ip-10-20-2-60.ap-south-2.compute.internal",
+      "image_id": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/frontend@sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+      "restarts": 0
+    }
+  ],
+  "stateful_services": [
+    {
+      "service": "redis",
+      "pod": "redis-0",
+      "restarts": 0
+    },
+    {
+      "service": "qdrant",
+      "pod": "qdrant-0",
+      "restarts": 0
+    },
+    {
+      "service": "ollama",
+      "pod": "ollama-0",
+      "restarts": 0
+    }
+  ],
+  "irsa": {
+    "user-service": "arn:aws:sts::463556655498:assumed-role/kls-user-service/botocore-session-1796122315",
+    "document-service": "arn:aws:sts::463556655498:assumed-role/kls-document-service/botocore-session-1796122320",
+    "ingestion-service": "arn:aws:sts::463556655498:assumed-role/kls-ingestion-service/botocore-session-1796122326",
+    "chat-orchestrator-service": "arn:aws:sts::463556655498:assumed-role/kls-chat-orchestrator-service/botocore-session-1796122330"
+  },
+  "persistent_volumes": [
+    "ollama-data-ollama-0",
+    "qdrant-data-qdrant-0",
+    "redis-data-redis-0"
+  ]
+}

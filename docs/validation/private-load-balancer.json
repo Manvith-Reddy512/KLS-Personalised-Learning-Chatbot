@@ -1,0 +1,49 @@
+{
+  "stack": "kls-private-frontend-alb",
+  "scheme": "internal",
+  "url": "http://internal-kls-private-frontend-2016279881.ap-south-2.elb.amazonaws.com",
+  "outputs": {
+    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-south-2:463556655498:targetgroup/kls-private-frontend/973652ad4b931718",
+    "DnsName": "internal-kls-private-frontend-2016279881.ap-south-2.elb.amazonaws.com",
+    "LoadBalancerArn": "arn:aws:elasticloadbalancing:ap-south-2:463556655498:loadbalancer/app/kls-private-frontend/a9a3f2160e53caeb"
+  },
+  "application_auto_scaling_groups": [
+    "eks-kls-app-60d1172d-3868-ae3c-e764-b79b47e8ee59"
+  ],
+  "target_health": {
+    "TargetHealthDescriptions": [
+      {
+        "Target": {
+          "Id": "i-0fa649f97070b127a",
+          "Port": 30083
+        },
+        "HealthCheckPort": "30083",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-00cace0ca8a3ee3da",
+          "Port": 30083
+        },
+        "HealthCheckPort": "30083",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      }
+    ]
+  },
+  "account_plan": "FREE",
+  "account_status": "ACTIVE"
+}

@@ -1,0 +1,612 @@
+{
+  "start": "-PT6H",
+  "periodOverride": "inherit",
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 3,
+      "properties": {
+        "markdown": "# KLS AWS infrastructure\nExisting AWS basic/service metrics only. No detailed EC2 monitoring or Container Insights was enabled. Instance IDs are discovered at deployment; regenerate after replacing workers. S3 daily storage metrics are not yet published in this account and are not presented as live data."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 3,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Worker CPU utilization",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "i-027a2e06c2a9c80c9",
+            {
+              "label": "ollama i-027a2e06c2a9c80c9"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "i-0fa649f97070b127a",
+            {
+              "label": "app i-0fa649f97070b127a"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "i-00cace0ca8a3ee3da",
+            {
+              "label": "app i-00cace0ca8a3ee3da"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Average",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 3,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Worker network bytes per five minutes",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            "InstanceId",
+            "i-027a2e06c2a9c80c9",
+            {
+              "label": "ollama NetworkIn"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkOut",
+            "InstanceId",
+            "i-027a2e06c2a9c80c9",
+            {
+              "label": "ollama NetworkOut"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            "InstanceId",
+            "i-0fa649f97070b127a",
+            {
+              "label": "app NetworkIn"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkOut",
+            "InstanceId",
+            "i-0fa649f97070b127a",
+            {
+              "label": "app NetworkOut"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            "InstanceId",
+            "i-00cace0ca8a3ee3da",
+            {
+              "label": "app NetworkIn"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkOut",
+            "InstanceId",
+            "i-00cace0ca8a3ee3da",
+            {
+              "label": "app NetworkOut"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 9,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Worker status check failures",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            "InstanceId",
+            "i-027a2e06c2a9c80c9",
+            {
+              "label": "i-027a2e06c2a9c80c9"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            "InstanceId",
+            "i-0fa649f97070b127a",
+            {
+              "label": "i-0fa649f97070b127a"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            "InstanceId",
+            "i-00cace0ca8a3ee3da",
+            {
+              "label": "i-00cace0ca8a3ee3da"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 9,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Persistent volume read and write operations",
+        "metrics": [
+          [
+            "AWS/EBS",
+            "VolumeReadOps",
+            "VolumeId",
+            "vol-09e150574c51c2f47",
+            {
+              "label": "ollama-data-ollama-0 VolumeReadOps"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeWriteOps",
+            "VolumeId",
+            "vol-09e150574c51c2f47",
+            {
+              "label": "ollama-data-ollama-0 VolumeWriteOps"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeReadOps",
+            "VolumeId",
+            "vol-0905742acfac95eea",
+            {
+              "label": "redis-data-redis-0 VolumeReadOps"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeWriteOps",
+            "VolumeId",
+            "vol-0905742acfac95eea",
+            {
+              "label": "redis-data-redis-0 VolumeWriteOps"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeReadOps",
+            "VolumeId",
+            "vol-07eddf4dc237264bd",
+            {
+              "label": "qdrant-data-qdrant-0 VolumeReadOps"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeWriteOps",
+            "VolumeId",
+            "vol-07eddf4dc237264bd",
+            {
+              "label": "qdrant-data-qdrant-0 VolumeWriteOps"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Persistent volume queue length",
+        "metrics": [
+          [
+            "AWS/EBS",
+            "VolumeQueueLength",
+            "VolumeId",
+            "vol-09e150574c51c2f47",
+            {
+              "label": "ollama-data-ollama-0"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeQueueLength",
+            "VolumeId",
+            "vol-0905742acfac95eea",
+            {
+              "label": "redis-data-redis-0"
+            }
+          ],
+          [
+            "AWS/EBS",
+            "VolumeQueueLength",
+            "VolumeId",
+            "vol-07eddf4dc237264bd",
+            {
+              "label": "qdrant-data-qdrant-0"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Average",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "DynamoDB consumed capacity",
+        "metrics": [
+          [
+            "AWS/DynamoDB",
+            "ConsumedReadCapacityUnits",
+            "TableName",
+            "kls-users",
+            {
+              "label": "kls-users ConsumedReadCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedWriteCapacityUnits",
+            "TableName",
+            "kls-users",
+            {
+              "label": "kls-users ConsumedWriteCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedReadCapacityUnits",
+            "TableName",
+            "kls-documents",
+            {
+              "label": "kls-documents ConsumedReadCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedWriteCapacityUnits",
+            "TableName",
+            "kls-documents",
+            {
+              "label": "kls-documents ConsumedWriteCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedReadCapacityUnits",
+            "TableName",
+            "kls-ingestion-jobs",
+            {
+              "label": "kls-ingestion-jobs ConsumedReadCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedWriteCapacityUnits",
+            "TableName",
+            "kls-ingestion-jobs",
+            {
+              "label": "kls-ingestion-jobs ConsumedWriteCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedReadCapacityUnits",
+            "TableName",
+            "kls-conversations",
+            {
+              "label": "kls-conversations ConsumedReadCapacityUnits"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "ConsumedWriteCapacityUnits",
+            "TableName",
+            "kls-conversations",
+            {
+              "label": "kls-conversations ConsumedWriteCapacityUnits"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 21,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "DynamoDB request latency in milliseconds",
+        "metrics": [
+          [
+            "AWS/DynamoDB",
+            "SuccessfulRequestLatency",
+            "TableName",
+            "kls-users",
+            "Operation",
+            "GetItem",
+            {
+              "label": "kls-users GetItem"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "SuccessfulRequestLatency",
+            "TableName",
+            "kls-documents",
+            "Operation",
+            "GetItem",
+            {
+              "label": "kls-documents GetItem"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "SuccessfulRequestLatency",
+            "TableName",
+            "kls-ingestion-jobs",
+            "Operation",
+            "GetItem",
+            {
+              "label": "kls-ingestion-jobs GetItem"
+            }
+          ],
+          [
+            "AWS/DynamoDB",
+            "SuccessfulRequestLatency",
+            "TableName",
+            "kls-conversations",
+            "Operation",
+            "GetItem",
+            {
+              "label": "kls-conversations GetItem"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Average",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 21,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "EKS API requests and server errors",
+        "metrics": [
+          [
+            "AWS/EKS",
+            "apiserver_request_total",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ],
+          [
+            "AWS/EKS",
+            "apiserver_request_total_5XX",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 27,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "EKS scheduler pending pods",
+        "metrics": [
+          [
+            "AWS/EKS",
+            "scheduler_pending_pods",
+            "ClusterName",
+            "kls-cloud-v3-demo"
+          ]
+        ],
+        "period": 300,
+        "stat": "Maximum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 27,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "Cognito sign ins and refreshes",
+        "metrics": [
+          [
+            "AWS/Cognito",
+            "SignInSuccesses",
+            "UserPool",
+            "ap-south-2_EATr7dLho",
+            "UserPoolClient",
+            "706ucnhut11rrhadd9d4v3d9ma"
+          ],
+          [
+            "AWS/Cognito",
+            "TokenRefreshSuccesses",
+            "UserPool",
+            "ap-south-2_EATr7dLho",
+            "UserPoolClient",
+            "706ucnhut11rrhadd9d4v3d9ma"
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 33,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "ap-south-2",
+        "title": "ECR image pulls",
+        "metrics": [
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/user-service",
+            {
+              "label": "user-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/document-service",
+            {
+              "label": "document-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/ingestion-service",
+            {
+              "label": "ingestion-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/embedding-service",
+            {
+              "label": "embedding-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/retrieval-service",
+            {
+              "label": "retrieval-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/context-builder-service",
+            {
+              "label": "context-builder-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/llm-service",
+            {
+              "label": "llm-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/chat-orchestrator-service",
+            {
+              "label": "chat-orchestrator-service"
+            }
+          ],
+          [
+            "AWS/ECR",
+            "RepositoryPullCount",
+            "RepositoryName",
+            "kls/frontend",
+            {
+              "label": "frontend"
+            }
+          ]
+        ],
+        "period": 300,
+        "stat": "Sum",
+        "view": "timeSeries"
+      }
+    }
+  ]
+}

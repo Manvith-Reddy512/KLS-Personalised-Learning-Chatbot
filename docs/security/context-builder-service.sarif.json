@@ -1,0 +1,209 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Docker Scout",
+          "informationUri": "https://docker.com/products/docker-scout",
+          "name": "docker scout",
+          "rules": [
+            {
+              "id": "CVE-2026-117610",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-117610"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-117610?s=debian&n=expat&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0",
+              "help": {
+                "text": "libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an external entity subparser, causing a later parse to crash the application.\n\n---\n- expat 2.10.0-1 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1152343)\nhttps://github.com/libexpat/libexpat/pull/1444\n",
+                "markdown": "> libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an external entity subparser, causing a later parse to crash the application.\n\n---\n- expat 2.10.0-1 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1152343)\nhttps://github.com/libexpat/libexpat/pull/1444\n\n|                                                                                                 |\n|Package         pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  |\n|Affected range  >0                                                                               |\n|Fixed version   not fixed                                                                        |\n"
+              },
+              "properties": {
+                "affected_version": ">0",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+                ],
+                "security-severity": "8.2",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-118370",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-118370"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-118370?s=debian&n=expat&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0",
+              "help": {
+                "text": "libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying over 2^30 attributes to overflow attIndex and nPrefixes, crashing applications or corrupting heap memory.\n\n---\n- expat 2.10.0-1 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1152337)\nhttps://github.com/libexpat/libexpat/pull/1450\n",
+                "markdown": "> libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying over 2^30 attributes to overflow attIndex and nPrefixes, crashing applications or corrupting heap memory.\n\n---\n- expat 2.10.0-1 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1152337)\nhttps://github.com/libexpat/libexpat/pull/1450\n\n|                                                                                                 |\n|Package         pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  |\n|Affected range  >0                                                                               |\n|Fixed version   not fixed                                                                        |\n"
+              },
+              "properties": {
+                "affected_version": ">0",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+                ],
+                "security-severity": "8.2",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-137992",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-137992"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-137992?s=debian&n=expat&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0",
+              "help": {
+                "text": "libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.\n\n---\n- expat <unfixed> (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1155562)\nhttps://github.com/libexpat/libexpat/pull/1537\n",
+                "markdown": "> libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.\n\n---\n- expat <unfixed> (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1155562)\nhttps://github.com/libexpat/libexpat/pull/1537\n\n|                                                                                                 |\n|Package         pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  |\n|Affected range  >0                                                                               |\n|Fixed version   not fixed                                                                        |\n"
+              },
+              "properties": {
+                "affected_version": ">0",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13"
+                ],
+                "security-severity": "8.7",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            }
+          ],
+          "version": "1.24.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2026-117610",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-117610                                                                  \nSeverity         :HIGH                                                                             \nPackage          :pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  \nAffected range   :>0                                                                               \nFixed version    :not fixed                                                                        \nEPSS Score       :0.005410                                                                         \nEPSS Percentile  :0.391010                                                                         \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/share/doc/libexpat1/copyright"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.list"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.md5sums"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/status"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-118370",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-118370                                                                  \nSeverity         :HIGH                                                                             \nPackage          :pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  \nAffected range   :>0                                                                               \nFixed version    :not fixed                                                                        \nEPSS Score       :0.005080                                                                         \nEPSS Percentile  :0.366410                                                                         \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/share/doc/libexpat1/copyright"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.list"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.md5sums"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/status"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-137992",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-137992                                                                  \nSeverity         :HIGH                                                                             \nPackage          :pkg:deb/debian/expat@2.11.0-0kls1?os_distro=trixie&os_name=debian&os_version=13  \nAffected range   :>0                                                                               \nFixed version    :not fixed                                                                        \nEPSS Score       :0.006010                                                                         \nEPSS Percentile  :0.428810                                                                         \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/share/doc/libexpat1/copyright"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.list"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/info/libexpat1.md5sums"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/var/lib/dpkg/status"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

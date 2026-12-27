@@ -1,0 +1,131 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "monitoring-collector",
+        "namespace": "kls3",
+        "annotations": {
+          "eks.amazonaws.com/role-arn": "arn:aws:iam::463556655498:role/kls-monitoring-collector"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kls-cloudwatch-collector",
+        "namespace": "kls3"
+      },
+      "data": {
+        "collector.py": "\"\"\"Publish exactly ten standard-resolution metric streams for the KLS demo.\"\"\"\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nimport json\nimport math\nimport os\nimport time\nimport urllib.request\n\nimport boto3\nfrom prometheus_client.parser import text_string_to_metric_families\n\nSERVICES = ('user-service', 'document-service', 'ingestion-service', 'embedding-service',\n            'retrieval-service', 'context-builder-service', 'llm-service', 'chat-orchestrator-service')\nEXCLUDED_HANDLERS = {'/health', '/ready', '/metrics'}\nNAMESPACE = 'KLS/Demo'\nCLUSTER = 'kls-cloud-v3-demo'\n\n\ndef counters(text):\n    requests = errors = 0.0\n    for family in text_string_to_metric_families(text):\n        for sample in family.samples:\n            if sample.name != 'http_requests_total' or sample.labels.get('handler') in EXCLUDED_HANDLERS:\n                continue\n            if not math.isfinite(sample.value) or sample.value < 0:\n                raise ValueError('Invalid HTTP counter')\n            requests += sample.value\n            if sample.labels.get('status', '').startswith('5'):\n                errors += sample.value\n    return requests, errors\n\n\ndef read_service(service):\n    try:\n        with urllib.request.urlopen(f'http://{service}:8000/ready', timeout=5) as response:\n            if response.status != 200:\n                raise ValueError('Not ready')\n        with urllib.request.urlopen(f'http://{service}:8000/metrics', timeout=5) as response:\n            data = response.read(2_000_001)\n        if len(data) > 2_000_000:\n            raise ValueError('Metrics response too large')\n        total, errors = counters(data.decode('utf-8'))\n        return {'service': service, 'up': 1, 'requests': total, 'errors': errors}\n    except Exception as error:\n        return {'service': service, 'up': 0, 'requests': 0.0, 'errors': 0.0,\n                'failure_type': type(error).__name__}\n\n\ndef metric_data(results, timestamp):\n    assert len(results) == 8 and {item['service'] for item in results} == set(SERVICES)\n    cluster = [{'Name': 'ClusterName', 'Value': CLUSTER}]\n    metrics = [{'MetricName': 'ServiceUp', 'Dimensions': cluster + [{'Name': 'Service', 'Value': item['service']}],\n                'Timestamp': timestamp, 'Value': item['up'], 'Unit': 'Count', 'StorageResolution': 60}\n               for item in results]\n    for name, key in (('HttpRequestsTotal', 'requests'), ('Http5xxTotal', 'errors')):\n        metrics.append({'MetricName': name, 'Dimensions': cluster, 'Timestamp': timestamp,\n                        'Value': sum(item[key] for item in results), 'Unit': 'Count', 'StorageResolution': 60})\n    assert len(metrics) == 10\n    return metrics\n\n\ndef main():\n    started = time.monotonic()\n    with ThreadPoolExecutor(max_workers=8) as executor:\n        results = list(executor.map(read_service, SERVICES))\n    metrics = metric_data(results, datetime.now(timezone.utc))\n    boto3.client('cloudwatch', region_name=os.environ.get('AWS_REGION', 'ap-south-2')).put_metric_data(\n        Namespace=NAMESPACE, MetricData=metrics)\n    print(json.dumps({'cluster': CLUSTER, 'namespace': NAMESPACE, 'metrics_published': len(metrics),\n                      'healthy_services': sum(item['up'] for item in results), 'services': results,\n                      'collector_seconds': round(time.monotonic() - started, 2)}), flush=True)\n\n\nif __name__ == '__main__':\n    main()\n"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "kls-cloudwatch-collector",
+        "namespace": "kls3"
+      },
+      "spec": {
+        "schedule": "*/5 * * * *",
+        "concurrencyPolicy": "Forbid",
+        "startingDeadlineSeconds": 120,
+        "successfulJobsHistoryLimit": 2,
+        "failedJobsHistoryLimit": 1,
+        "jobTemplate": {
+          "spec": {
+            "backoffLimit": 1,
+            "activeDeadlineSeconds": 90,
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "kls-cloudwatch-collector"
+                }
+              },
+              "spec": {
+                "serviceAccountName": "monitoring-collector",
+                "restartPolicy": "Never",
+                "nodeSelector": {
+                  "kls-workload": "app"
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 1000,
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "containers": [
+                  {
+                    "name": "collector",
+                    "image": "463556655498.dkr.ecr.ap-south-2.amazonaws.com/kls/ingestion-service@sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+                    "imagePullPolicy": "IfNotPresent",
+                    "command": [
+                      "python",
+                      "/collector/collector.py"
+                    ],
+                    "env": [
+                      {
+                        "name": "AWS_REGION",
+                        "value": "ap-south-2"
+                      }
+                    ],
+                    "resources": {
+                      "requests": {
+                        "cpu": "25m",
+                        "memory": "96Mi"
+                      },
+                      "limits": {
+                        "cpu": "250m",
+                        "memory": "256Mi"
+                      }
+                    },
+                    "securityContext": {
+                      "allowPrivilegeEscalation": false,
+                      "readOnlyRootFilesystem": true,
+                      "capabilities": {
+                        "drop": [
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "volumeMounts": [
+                      {
+                        "name": "collector",
+                        "mountPath": "/collector",
+                        "readOnly": true
+                      },
+                      {
+                        "name": "temporary",
+                        "mountPath": "/tmp"
+                      }
+                    ]
+                  }
+                ],
+                "volumes": [
+                  {
+                    "name": "collector",
+                    "configMap": {
+                      "name": "kls-cloudwatch-collector"
+                    }
+                  },
+                  {
+                    "name": "temporary",
+                    "emptyDir": {
+                      "sizeLimit": "16Mi"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

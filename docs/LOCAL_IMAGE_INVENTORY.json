@@ -1,0 +1,74 @@
+﻿[
+    {
+        "service":  "user-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:3899126b57de54acf2c5d32cf81c75c48b8b073bb8eb1ed67a4dd41751f92024",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:29:32.514714493Z"
+    },
+    {
+        "service":  "document-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:ff85b682bac93d02c059a344234fa5061c270c60dea7260050c6a279e19ddc80",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:32:03.465173657Z"
+    },
+    {
+        "service":  "ingestion-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:260eeb9236b6140f4330c5433063fcaf2bb73750481e053e2d591812a7191f18",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:35:59.327196832Z"
+    },
+    {
+        "service":  "embedding-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:b3579520b9d4a80bb93bb0e8f69a17c6ddef12d68918e09df1cac41e7ed3b9a2",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:37:15.481021004Z"
+    },
+    {
+        "service":  "retrieval-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:5c31645356d410e7e4a3748f3edfadde3834db74ed53b672e46ccb112f5349c8",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:38:17.959203195Z"
+    },
+    {
+        "service":  "context-builder-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:a37333e42f156a0b9d132d3211d4e52ecd35751aac182009d899f9698437b6d5",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:39:27.01000519Z"
+    },
+    {
+        "service":  "llm-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:1f82ac11c1e37eaf51ceaf9d3544e4531d6f119f4534596717202cff42d6129e",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:40:51.117624923Z"
+    },
+    {
+        "service":  "chat-orchestrator-service",
+        "tag":  "local-v3-test",
+        "id":  "sha256:3f2d2d6fb5879e694c79666084885feaaf6a372b2a8976198a613c50518addcc",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:42:22.893726878Z"
+    },
+    {
+        "service":  "frontend",
+        "tag":  "local-v3-test",
+        "id":  "sha256:e57523e807e47ca432c433023ccab302364128c13f6e65504bb463868b01fc43",
+        "os":  "linux",
+        "architecture":  "amd64",
+        "created":  "2026-11-30T19:44:51.490566679Z"
+    }
+]

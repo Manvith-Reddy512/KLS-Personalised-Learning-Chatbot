@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "KlsChatOrchestratorConversationsTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-conversations",
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-conversations/index/by_updated"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "KLS university demo: EKS, three bounded nodes, IRSA and EBS CSI. Reuses VPC, tables, bucket and Cognito.",
+  "Parameters": {
+    "ClusterName": {
+      "Type": "String",
+      "Default": "kls-cloud-v3-demo"
+    },
+    "WorkersEnabled": {
+      "Type": "String",
+      "AllowedValues": [
+        "true",
+        "false"
+      ],
+      "Default": "true",
+      "Description": "Use true for initial creation so the CSI add-on can become ready. Update to false to pause workers; true restores two app nodes and one Ollama node."
+    }
+  },
+  "Conditions": {
+    "WorkersEnabled": {
+      "Fn::Equals": [
+        {
+          "Ref": "WorkersEnabled"
+        },
+        "true"
+      ]
+    }
+  },
+  "Resources": {
+    "Cluster": {
+      "Type": "AWS::EKS::Cluster",
+      "Properties": {
+        "Name": {
+          "Ref": "ClusterName"
+        },
+        "Version": "1.37",
+        "RoleArn": "arn:aws:iam::463556655498:role/kls-eks-cluster-role",
+        "AccessConfig": {
+          "AuthenticationMode": "API",
+          "BootstrapClusterCreatorAdminPermissions": true
+        },
+        "ResourcesVpcConfig": {
+          "SubnetIds": [
+            "subnet-0c3615322de029132",
+            "subnet-05fb52451a78f167d"
+          ],
+          "EndpointPrivateAccess": true,
+          "EndpointPublicAccess": true
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "KLS-cloud-demo"
+          }
+        ]
+      }
+    },
+    "Oidc": {
+      "Type": "AWS::IAM::OIDCProvider",
+      "Properties": {
+        "Url": {
+          "Fn::GetAtt": [
+            "Cluster",
+            "OpenIdConnectIssuerUrl"
+          ]
+        },
+        "ClientIdList": [
+          "sts.amazonaws.com"
+        ]
+      }
+    },
+    "UserServiceRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-user-service",
+        "AssumeRolePolicyDocument": {
+          "Fn::Sub": [
+            "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${Provider}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"${Issuer}:aud\": \"sts.amazonaws.com\", \"${Issuer}:sub\": \"system:serviceaccount:kls3:user-service\"}}}]}",
+            {
+              "Provider": {
+                "Ref": "Oidc"
+              },
+              "Issuer": {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::Split": [
+                      "https://",
+                      {
+                        "Fn::GetAtt": [
+                          "Cluster",
+                          "OpenIdConnectIssuerUrl"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "KlsServiceAccess",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "KlsUserServiceUsersTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:DescribeTable",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-users"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "DocumentServiceRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-document-service",
+        "AssumeRolePolicyDocument": {
+          "Fn::Sub": [
+            "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${Provider}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"${Issuer}:aud\": \"sts.amazonaws.com\", \"${Issuer}:sub\": \"system:serviceaccount:kls3:document-service\"}}}]}",
+            {
+              "Provider": {
+                "Ref": "Oidc"
+              },
+              "Issuer": {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::Split": [
+                      "https://",
+                      {
+                        "Fn::GetAtt": [
+                          "Cluster",
+                          "OpenIdConnectIssuerUrl"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "KlsServiceAccess",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "KlsDocumentServiceDocumentsTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:DescribeTable",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-documents",
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-documents/index/by_owner"
+                  ]
+                },
+                {
+                  "Sid": "KlsDocumentServiceBucketList",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucket",
+                    "s3:GetBucketLocation"
+                  ],
+                  "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2"
+                },
+                {
+                  "Sid": "KlsDocumentServiceObjectAccess",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:DeleteObject"
+                  ],
+                  "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2/*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "IngestionServiceRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-ingestion-service",
+        "AssumeRolePolicyDocument": {
+          "Fn::Sub": [
+            "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${Provider}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"${Issuer}:aud\": \"sts.amazonaws.com\", \"${Issuer}:sub\": \"system:serviceaccount:kls3:ingestion-service\"}}}]}",
+            {
+              "Provider": {
+                "Ref": "Oidc"
+              },
+              "Issuer": {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::Split": [
+                      "https://",
+                      {
+                        "Fn::GetAtt": [
+                          "Cluster",
+                          "OpenIdConnectIssuerUrl"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "KlsServiceAccess",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "KlsIngestionServiceJobsTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:DescribeTable",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs",
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs/index/by_document",
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs/index/by_active"
+                  ]
+                },
+                {
+                  "Sid": "KlsIngestionServiceBucketList",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucket"
+                  ],
+                  "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2"
+                },
+                {
+                  "Sid": "KlsIngestionServiceReadOnlyObjectAccess",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject"
+                  ],
+                  "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2/*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ChatOrchestratorServiceRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-chat-orchestrator-service",
+        "AssumeRolePolicyDocument": {
+          "Fn::Sub": [
+            "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${Provider}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"${Issuer}:aud\": \"sts.amazonaws.com\", \"${Issuer}:sub\": \"system:serviceaccount:kls3:chat-orchestrator-service\"}}}]}",
+            {
+              "Provider": {
+                "Ref": "Oidc"
+              },
+              "Issuer": {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::Split": [
+                      "https://",
+                      {
+                        "Fn::GetAtt": [
+                          "Cluster",
+                          "OpenIdConnectIssuerUrl"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "KlsServiceAccess",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "KlsChatOrchestratorConversationsTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:DescribeTable",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:Query",
+                    "dynamodb:BatchWriteItem"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-conversations",
+                    "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-conversations/index/by_updated"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "EbsRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-ebs-csi-role",
+        "AssumeRolePolicyDocument": {
+          "Fn::Sub": [
+            "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"${Provider}\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"${Issuer}:aud\": \"sts.amazonaws.com\", \"${Issuer}:sub\": \"system:serviceaccount:kube-system:ebs-csi-controller-sa\"}}}]}",
+            {
+              "Provider": {
+                "Ref": "Oidc"
+              },
+              "Issuer": {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::Split": [
+                      "https://",
+                      {
+                        "Fn::GetAtt": [
+                          "Cluster",
+                          "OpenIdConnectIssuerUrl"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
+        ]
+      }
+    },
+    "AppNodes": {
+      "Type": "AWS::EKS::Nodegroup",
+      "Properties": {
+        "ClusterName": {
+          "Ref": "Cluster"
+        },
+        "NodegroupName": "kls-app",
+        "NodeRole": "arn:aws:iam::463556655498:role/kls-eks-node-role",
+        "Subnets": [
+          "subnet-0c3615322de029132",
+          "subnet-05fb52451a78f167d"
+        ],
+        "InstanceTypes": [
+          "m7i-flex.large"
+        ],
+        "AmiType": "AL2023_x86_64_STANDARD",
+        "CapacityType": "ON_DEMAND",
+        "DiskSize": 20,
+        "ScalingConfig": {
+          "MinSize": {
+            "Fn::If": [
+              "WorkersEnabled",
+              2,
+              0
+            ]
+          },
+          "MaxSize": 2,
+          "DesiredSize": {
+            "Fn::If": [
+              "WorkersEnabled",
+              2,
+              0
+            ]
+          }
+        },
+        "Labels": {
+          "kls-workload": "app"
+        },
+        "Tags": {
+          "Project": "KLS-cloud-demo"
+        }
+      }
+    },
+    "OllamaNodes": {
+      "Type": "AWS::EKS::Nodegroup",
+      "Properties": {
+        "ClusterName": {
+          "Ref": "Cluster"
+        },
+        "NodegroupName": "kls-ollama",
+        "NodeRole": "arn:aws:iam::463556655498:role/kls-eks-node-role",
+        "Subnets": [
+          "subnet-0c3615322de029132",
+          "subnet-05fb52451a78f167d"
+        ],
+        "InstanceTypes": [
+          "m7i-flex.large"
+        ],
+        "AmiType": "AL2023_x86_64_STANDARD",
+        "CapacityType": "ON_DEMAND",
+        "DiskSize": 20,
+        "ScalingConfig": {
+          "MinSize": {
+            "Fn::If": [
+              "WorkersEnabled",
+              1,
+              0
+            ]
+          },
+          "MaxSize": 1,
+          "DesiredSize": {
+            "Fn::If": [
+              "WorkersEnabled",
+              1,
+              0
+            ]
+          }
+        },
+        "Labels": {
+          "kls-workload": "ollama"
+        },
+        "Tags": {
+          "Project": "KLS-cloud-demo"
+        },
+        "Taints": [
+          {
+            "Key": "kls-workload",
+            "Value": "ollama",
+            "Effect": "NO_SCHEDULE"
+          }
+        ]
+      }
+    },
+    "EbsAddon": {
+      "Type": "AWS::EKS::Addon",
+      "DependsOn": [
+        "AppNodes",
+        "OllamaNodes"
+      ],
+      "Properties": {
+        "ClusterName": {
+          "Ref": "Cluster"
+        },
+        "AddonName": "aws-ebs-csi-driver",
+        "AddonVersion": "v1.68.1-eksbuild.1",
+        "ServiceAccountRoleArn": {
+          "Fn::GetAtt": [
+            "EbsRole",
+            "Arn"
+          ]
+        },
+        "ResolveConflicts": "OVERWRITE"
+      }
+    },
+    "DemoAdminRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "kls-eks-demo-admin",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::463556655498:root"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "DescribeDemoCluster",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "eks:DescribeCluster",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Cluster",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "DemoAdminAccess": {
+      "Type": "AWS::EKS::AccessEntry",
+      "Properties": {
+        "ClusterName": {
+          "Ref": "Cluster"
+        },
+        "PrincipalArn": {
+          "Fn::GetAtt": [
+            "DemoAdminRole",
+            "Arn"
+          ]
+        },
+        "Type": "STANDARD",
+        "AccessPolicies": [
+          {
+            "PolicyArn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy",
+            "AccessScope": {
+              "Type": "cluster"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "ClusterArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Cluster",
+          "Arn"
+        ]
+      }
+    },
+    "KubectlRoleArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "DemoAdminRole",
+          "Arn"
+        ]
+      }
+    }
+  }
+}

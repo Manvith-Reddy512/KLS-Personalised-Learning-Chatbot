@@ -1,0 +1,5 @@
+pymongo==4.18.3        # AsyncMongoClient
+boto3==1.35.80         # S3 API (Silo/MinIO now, Amazon S3 later). Pinned <1.36: newer versions send default checksums some S3-compatible stores reject
+python-multipart==0.0.34  # multipart file uploads
+
+Pillow==13.0.0            # image signature/dimension validation before accepting OCR inputs

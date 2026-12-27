@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "KlsIngestionServiceJobsTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs",
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs/index/by_document",
+        "arn:aws:dynamodb:ap-south-2:463556655498:table/kls-ingestion-jobs/index/by_active"
+      ]
+    },
+    {
+      "Sid": "KlsIngestionServiceBucketList",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2"
+    },
+    {
+      "Sid": "KlsIngestionServiceReadOnlyObjectAccess",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::kls-documents-463556655498-ap-south-2/*"
+    }
+  ]
+}

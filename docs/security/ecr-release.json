@@ -1,0 +1,114 @@
+{
+  "status": "clear",
+  "scanner": "AWS ECR BASIC (existing scan-on-push configuration)",
+  "images": [
+    {
+      "service": "user-service",
+      "status": "clear",
+      "image_id": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "digest": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+      "config_digest": "sha256:f9b3bbd9d276a2ac0080faeb191f18767d71bf772a48ec85fa3aa186dce24771",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "document-service",
+      "status": "clear",
+      "image_id": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "digest": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+      "config_digest": "sha256:408b41b7cd23e51c3907ae783ae3b1aca7000e27dbaca5ab112e7a3f504956d6",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "ingestion-service",
+      "status": "clear",
+      "image_id": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "digest": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+      "config_digest": "sha256:ce6423bd411b6a5980634f29b0f2a08c63c626fe208afc7c30812b4f5122b076",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "embedding-service",
+      "status": "clear",
+      "image_id": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "digest": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+      "config_digest": "sha256:da7e61dbf7fd86e01983cdd883080f5b346c587f42f12730c13ebc5c67e39098",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "retrieval-service",
+      "status": "clear",
+      "image_id": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "digest": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+      "config_digest": "sha256:1c285d1965b5ff907109ec7180c3a7d669256b8ac190711f04fdf7b796edf2a3",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "context-builder-service",
+      "status": "clear",
+      "image_id": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "digest": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+      "config_digest": "sha256:ca0432c8e7b01fce8a400c24e751d02d879b47820d13699be066c16ad82e1322",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "llm-service",
+      "status": "clear",
+      "image_id": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "digest": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+      "config_digest": "sha256:1ec5721ab131160a37e732c7ee83244cc290b6ae43432ddfe83049277cd3b4ef",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "chat-orchestrator-service",
+      "status": "clear",
+      "image_id": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "digest": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+      "config_digest": "sha256:3701b3610b23b1727ce7ffd1cba8d57e44101dde2699c46adf31c48c88b0e6b2",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-final",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    },
+    {
+      "service": "frontend",
+      "status": "clear",
+      "image_id": "sha256:54bd0b636858d1fc234cc200acb360b770863b798086fe2c972071be7db532d1",
+      "digest": "sha256:54bd0b636858d1fc234cc200acb360b770863b798086fe2c972071be7db532d1",
+      "config_digest": "sha256:6198f4719acb93f6f472cf4529da0850aab45febc4299d5e2bfb0263a895d1ba",
+      "identity_kind": "manifest",
+      "tag": "cloud-v3-20261201-display",
+      "scan_status": "COMPLETE",
+      "verified_fixed": [],
+      "unresolved_findings": []
+    }
+  ]
+}

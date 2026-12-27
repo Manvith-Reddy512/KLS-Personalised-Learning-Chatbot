@@ -1,0 +1,117 @@
+{
+  "imageScanFindings": {
+    "findings": [
+      {
+        "name": "CVE-2026-85977",
+        "description": "A flaw was found in libtirpc. A remote attacker can exploit this vulnerability by sending specially crafted PMAPPROC_DUMP replies to a client application that uses the pmap_getmaps() function against an attacker-controlled host. This unbounded decoding can lead to excessive memory and CPU allocation, causing the client process to experience a Denial of Service (DoS) due to resource exhaustion.",
+        "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-85977",
+        "severity": "MEDIUM",
+        "attributes": [
+          {
+            "key": "CVSS3_SCORE",
+            "value": "5.3"
+          },
+          {
+            "key": "CVSS3_VECTOR",
+            "value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H"
+          },
+          {
+            "key": "package_version",
+            "value": "1.3.6+ds-1"
+          },
+          {
+            "key": "package_name",
+            "value": "libtirpc"
+          }
+        ]
+      },
+      {
+        "name": "CVE-2026-91094",
+        "description": "A directory traversal bug was discovered when unpacking 3.0 (quilt) source packages, where the packaging tarball could contain the quilt database directory (.pc) with attacker controlled symlinks, where that in combination with patches that would fail to apply, could be used to make the code used to restore the backup files to either modify or remove the files pointed to by the attacker controlled symlinks.",
+        "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-91094",
+        "severity": "MEDIUM",
+        "attributes": [
+          {
+            "key": "CVSS3_SCORE",
+            "value": "5.5"
+          },
+          {
+            "key": "CVSS3_VECTOR",
+            "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+          },
+          {
+            "key": "package_version",
+            "value": "1.22.22"
+          },
+          {
+            "key": "package_name",
+            "value": "dpkg"
+          }
+        ]
+      },
+      {
+        "name": "CVE-2026-85231",
+        "description": "A flaw was found in libtirpc. An authenticated remote attacker could exploit this vulnerability by sending oversized wrapped data requests to an RPC (Remote Procedure Call) service configured with RPCSEC_GSS (Remote Procedure Call Security-Generic Security Service) integrity or privacy. This can lead to unbounded memory allocation, resulting in a Denial of Service (DoS) by exhausting system resources and causing the service to become unstable or terminate.",
+        "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-85231",
+        "severity": "MEDIUM",
+        "attributes": [
+          {
+            "key": "CVSS3_SCORE",
+            "value": "6.5"
+          },
+          {
+            "key": "CVSS3_VECTOR",
+            "value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+          },
+          {
+            "key": "package_version",
+            "value": "1.3.6+ds-1"
+          },
+          {
+            "key": "package_name",
+            "value": "libtirpc"
+          }
+        ]
+      },
+      {
+        "name": "CVE-2026-104357",
+        "description": "A flaw was found in libtirpc. The SunRPC UDP/datagram server transport reuses a single receive buffer across requests and resets the XDR decode position without rebinding the decode length to the size of the datagram actually received. As a result, when a short UDP RPC request is received after a longer one, the XDR decoder can read stale bytes left in the reused buffer and interpret them as part of the current request, including credential, verifier, or procedure-argument fields. The highest threat from this vulnerability is to data confidentiality and integrity for services that use a UDP-based SunRPC server.",
+        "uri": "https://nvd.nist.gov/vuln/detail/CVE-2026-104357",
+        "severity": "MEDIUM",
+        "attributes": [
+          {
+            "key": "CVSS3_SCORE",
+            "value": "4.8"
+          },
+          {
+            "key": "CVSS3_VECTOR",
+            "value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          },
+          {
+            "key": "package_version",
+            "value": "1.3.6+ds-1"
+          },
+          {
+            "key": "package_name",
+            "value": "libtirpc"
+          }
+        ]
+      }
+    ],
+    "imageScanCompletedAt": "2026-12-01T09:09:21+05:30",
+    "vulnerabilitySourceUpdatedAt": "2026-12-01T09:09:21+05:30",
+    "findingSeverityCounts": {
+      "MEDIUM": 4
+    }
+  },
+  "registryId": "463556655498",
+  "repositoryName": "kls/frontend",
+  "imageId": {
+    "imageDigest": "sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+    "imageTag": "cloud-v3-20261201-final"
+  },
+  "imageScanStatus": {
+    "status": "COMPLETE",
+    "description": "The scan was completed successfully."
+  }
+}

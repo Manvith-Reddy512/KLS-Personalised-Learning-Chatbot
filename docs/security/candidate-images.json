@@ -1,0 +1,65 @@
+[
+  {
+    "id": "sha256:c4cc76880543eec7f80eed0a7a1b837ec7b73ae8367397389f17fa2008ffc0fd",
+    "architecture": "amd64",
+    "service": "user-service",
+    "os": "linux",
+    "image": "kls3/user-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:a2fcb6b300e0db9af0a5b90aa59f927d8c981294b9624dd560be9f18aa9d83c3",
+    "architecture": "amd64",
+    "service": "document-service",
+    "os": "linux",
+    "image": "kls3/document-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:c494ec27623a8eadc1f71a54584627ff3644dede9b46fd479601a0afa9c5b8e0",
+    "architecture": "amd64",
+    "service": "ingestion-service",
+    "os": "linux",
+    "image": "kls3/ingestion-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:ae9da6ccf8146f35636b11a145cb3dc71dc3a037703bb66a2ca30166aaa169ff",
+    "architecture": "amd64",
+    "service": "embedding-service",
+    "os": "linux",
+    "image": "kls3/embedding-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:ce64a285f403af3eac5b5ffc7f7af930a861d32ef0629d30b35857516a2a8ca9",
+    "architecture": "amd64",
+    "service": "retrieval-service",
+    "os": "linux",
+    "image": "kls3/retrieval-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:a3cd47af56b78c50e55a7c65d72936550f4660ed85b207cd1551f8ba5c06ec99",
+    "architecture": "amd64",
+    "service": "context-builder-service",
+    "os": "linux",
+    "image": "kls3/context-builder-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:4a703502720e60aad9d1178e4e199b1896fc5547fd93d09fd6bd3bdbfa1e31a2",
+    "architecture": "amd64",
+    "service": "llm-service",
+    "os": "linux",
+    "image": "kls3/llm-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:b9172aa4e5edb6ef637928014bdf11b5dbf20719bb15f8675e27193300cbe30c",
+    "architecture": "amd64",
+    "service": "chat-orchestrator-service",
+    "os": "linux",
+    "image": "kls3/chat-orchestrator-service:local-v3-final-20261201-r3"
+  },
+  {
+    "id": "sha256:bf5969c7ecaf4e0eb04f1f34cf452aadc4168e9370b3504ed1e7ddde5e8ef0ef",
+    "architecture": "amd64",
+    "service": "frontend",
+    "os": "linux",
+    "image": "kls/frontend:cloud-v3-20261201-secure1"
+  }
+]
